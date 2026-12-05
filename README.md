@@ -120,6 +120,12 @@ Controls global `ro.boot.*` property spoofing. Values: `auto` (default), `force`
 
 In `auto`, Oplus-family devices (OnePlus/OPPO/realme/Oplus) skip boot-state prop spoofing to avoid conflicts with vendor TEE services such as ultrasonic fingerprint calibration. Create `/data/adb/tricky_store/boot_props_mode` with `force` to restore the old behavior, or `disable` to turn it off on any device.
 
+### disable_soter_forge
+
+The SOTER process supervisor is not started by default. When explicitly integrated, it mounts onto the on-demand `com.tencent.soter.soterserver` process after `sys.boot_completed` and disables itself when the package is absent. Create an empty `/data/adb/tricky_store/disable_soter_forge` file to disable it on a ROM where it misbehaves.
+
+On Xiaomi/Redmi/Poco devices, the module also normalizes the vendor `ro.secureboot.*` aliases when they exist. This prevents `ro.secureboot.lockstate` from continuing to report `unlocked` after the standard AVB properties have been spoofed.
+
 ## Building from source
 
 You need JDK 21, the Android SDK and NDK 29, Rust (stable) with the `aarch64-linux-android` target, and `cargo-ndk`.
